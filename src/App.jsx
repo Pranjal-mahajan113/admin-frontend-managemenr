@@ -1,10 +1,11 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Sidebar from "./components/Sidebar/Sidebar";
-import Dashboard from "./pages/Dashboard";
+import Dashboard from "./pages/Dashboard/Dashboard";
 import Employees from "./pages/Employees/Employees";
 import Leads from "./pages/Leads/Leads";
-import Settings from "./pages/Settings";
+import Settings from "./pages/Settings/Settings";
+
 import "./App.css";
 
 function App() {

@@ -1,0 +1,100 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #F7F7F7;
+  padding: 20px;
+}
+
+.header {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e0e0e0;  
+   padding: 8px 20px;
+}
+
+.breadcrumb {
+  font-size: 14px;
+  color: #666;
+}
+
+/* Form Box */
+.formBox {
+  background: white;
+  border: 1px solid #8A8585;
+  border-radius: 10px;
+  padding: 25px;
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+/* Fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: #555;
+  font-weight: 500;
+}
+
+.field input {
+  padding: 10px 14px;
+  border: 1px solid #8A8585;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+.field input:focus {
+  border-color: #4361ee;
+}
+
+/* Disabled Email */
+.disabled {
+  background: #f5f5f5 !important;
+  color: #999;
+  cursor: not-allowed;
+}
+
+/* Message */
+.message {
+  font-size: 13px;
+  color: #ef4444;
+  text-align: center;
+}
+
+/* Save Button */
+.saveRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+.saveBtn {
+  background: #D9D9D9;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.saveBtn:hover {
+  background: #c5c5c5;
+}
