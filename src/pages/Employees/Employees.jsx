@@ -102,6 +102,7 @@ const Employees = () => {
   // Submit Form
   const handleSubmit = async () => {
     try {
+      setLoading(true)
       if (editEmployee) {
         await API.put(`/employees/${editEmployee._id}`, form);
       } else {
@@ -119,6 +120,8 @@ const Employees = () => {
       fetchEmployees(1);
     } catch (err) {
       alert(err.response?.data?.message || "Error!");
+    }finally{
+      setLoading(false)
     }
   };
 
@@ -155,6 +158,7 @@ const Employees = () => {
 
   return (
     <div className={styles.container}>
+    
       {/* Search Bar */}
       <div className={styles.searchBar}>
         <div className={styles.searchBox}>
