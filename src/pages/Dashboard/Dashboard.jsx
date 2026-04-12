@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import API from "../../api/axios";
 import styles from "./Dashboard.module.css";
 import SearchImg from "../../assets/SearchImg.png";
+import Loader from "../../components/Loader/Loader"
 import { Bar } from "react-chartjs-2";
 import {
   Chart as ChartJS,
@@ -39,6 +40,7 @@ const Dashboard = () => {
   const [activities, setActivities] = useState([]);
   const [activeEmployees, setActiveEmployees] = useState([]);
   const [search, setSearch] = useState("");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     fetchAll();
@@ -46,6 +48,7 @@ const Dashboard = () => {
 
   const fetchAll = async () => {
     try {
+      setLoading(true)
       const [statsRes, graphRes, activityRes, employeesRes] = await Promise.all(
         [
           API.get("/dashboard/stats"),
@@ -60,6 +63,8 @@ const Dashboard = () => {
       setActiveEmployees(employeesRes.data);
     } catch (err) {
       console.log(err);
+    }finally{
+      setLoading(false);
     }
   };
 
@@ -118,6 +123,7 @@ const Dashboard = () => {
     const colors = ["#FF6B6B", "#4ECDC4", "#45B7D1", "#96CEB4", "#DDA0DD"];
     return colors[name?.charCodeAt(0) % colors.length];
   };
+  if(loading) return<Loader/>
 
   return (
     <div className={styles.container}>

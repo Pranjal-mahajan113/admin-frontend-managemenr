@@ -3,6 +3,7 @@ import API from "../../api/axios";
 import styles from "./Leads.module.css";
 import SearchImg from "../../assets/SearchImg.png";
 import UploadImg from "../../assets/upload.png";
+import Loader from "../../components/Loader/Loader";
 
 const Leads = () => {
   const [leads, setLeads] = useState([]);
@@ -13,6 +14,7 @@ const Leads = () => {
   const [showCSVModal, setShowCSVModal] = useState(false);
   const [csvText, setCsvText] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const [form, setForm] = useState({
     name: "",
@@ -26,12 +28,15 @@ const Leads = () => {
   // Fetch Leads
   const fetchLeads = async (page = 1) => {
     try {
+      setLoading(true)
       const res = await API.get(`/leads?page=${page}`);
       setLeads(res.data.leads);
       setTotalPages(res.data.totalPages);
       setCurrentPage(res.data.currentPage);
     } catch (err) {
       console.log(err);
+    }finally{
+      setLoading(false)
     }
   };
 
@@ -42,6 +47,7 @@ const Leads = () => {
   // Manual Lead Submit
   const handleManualSubmit = async () => {
     try {
+      setLoading(true);
       await API.post("/leads/manual", form);
       setShowManualModal(false);
       setForm({
@@ -56,10 +62,14 @@ const Leads = () => {
     } catch (err) {
       alert(err.response?.data?.message || "Error!");
     }
+    finally{
+      setLoading(false)
+    }
   };
 
   // CSV Upload
   const handleCSVSubmit = async () => {
+    setLoading(true);
     try {
       await API.post("/leads/csv", csvText, {
         headers: { "Content-Type": "text/plain" },
@@ -69,6 +79,9 @@ const Leads = () => {
       fetchLeads(1);
     } catch (err) {
       alert(err.response?.data?.message || "Error!");
+    }
+    finally{
+      setLoading(false)
     }
   };
 
@@ -114,6 +127,7 @@ const Leads = () => {
     return new Date(date).toLocaleDateString("en-GB");
   };
 
+if (loading) return <Loader />;
   return (
     <div className={styles.container}>
       {/* Search Bar */}

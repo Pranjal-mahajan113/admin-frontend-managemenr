@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import API from "../../api/axios";
 import styles from "./Employees.module.css";
 import SearchImg from "../../assets/SearchImg.png";
-
+import Loader from "../../components/Loader/Loader"
 const Employees = () => {
   const [employees, setEmployees] = useState([]);
   const [totalPages, setTotalPages] = useState(1);
@@ -12,6 +12,7 @@ const Employees = () => {
   const [showModal, setShowModal] = useState(false);
   const [menuOpenId, setMenuOpenId] = useState(null);
   const [editEmployee, setEditEmployee] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   // Form State
   const [form, setForm] = useState({
@@ -25,12 +26,15 @@ const Employees = () => {
   // Fetch Employees
   const fetchEmployees = async (page = 1) => {
     try {
+      setLoading(true);
       const res = await API.get(`/employees?page=${page}`);
       setEmployees(res.data.employees);
       setTotalPages(res.data.totalPages);
       setCurrentPage(res.data.currentPage);
     } catch (err) {
       console.log(err);
+    }finally{
+      setLoading(false)
     }
   };
 
@@ -147,6 +151,7 @@ const Employees = () => {
     }
     return pages;
   };
+  if (loading) return <Loader />;
 
   return (
     <div className={styles.container}>

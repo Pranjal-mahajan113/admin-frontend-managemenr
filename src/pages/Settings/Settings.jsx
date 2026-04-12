@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import API from "../../api/axios";
 import styles from "./Settings.module.css";
+import Loader from "../../components/Loader/Loader";
 
 const Settings = () => {
   const [form, setForm] = useState({
@@ -11,11 +12,13 @@ const Settings = () => {
     confirmPassword: "",
   });
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Fetch Admin
   useEffect(() => {
     const fetchAdmin = async () => {
       try {
+        setLoading(true);
         const res = await API.get("/settings");
         setForm((prev) => ({
           ...prev,
@@ -25,6 +28,8 @@ const Settings = () => {
         }));
       } catch (err) {
         console.log(err);
+      } finally {
+        setLoading(false);
       }
     };
     fetchAdmin();
@@ -33,12 +38,14 @@ const Settings = () => {
   // Save
   const handleSave = async () => {
     try {
+      setLoading(true);
       const updateData = {};
       if (form.firstName) updateData.firstName = form.firstName;
       if (form.lastName) updateData.lastName = form.lastName;
       if (form.password && form.confirmPassword) {
         if (form.password !== form.confirmPassword) {
           setMessage("Passwords do not match!");
+          setLoading(false);
           return;
         }
         updateData.password = form.password;
@@ -50,11 +57,15 @@ const Settings = () => {
       setTimeout(() => setMessage(""), 3000);
     } catch (err) {
       setMessage(err.response?.data?.message || "Error!");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <div className={styles.container}>
+      {loading && <Loader />}
+
       {/* Breadcrumb */}
       <div className={styles.header}>
         <p className={styles.breadcrumb}>Home &gt; Settings</p>
@@ -117,8 +128,12 @@ const Settings = () => {
         {message && <p className={styles.message}>{message}</p>}
 
         <div className={styles.saveRow}>
-          <button onClick={handleSave} className={styles.saveBtn}>
-            Save
+          <button
+            onClick={handleSave}
+            className={styles.saveBtn}
+            disabled={loading}
+          >
+            {loading ? "Saving..." : "Save"}
           </button>
         </div>
       </div>
